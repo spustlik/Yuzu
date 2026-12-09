@@ -10,6 +10,10 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\..\Yuzu.Common\Yuzu.Common.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<Reference Include="Aquasoft.DataModeler.EntityDataModel.Dsl">
 			<HintPath>..\..\..\..\GitHub\EntityDataModeler\Dsl\bin\Debug\Aquasoft.DataModeler.EntityDataModel.Dsl.dll</HintPath>
 		</Reference>
