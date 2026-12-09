@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Tools/">
+    <Project Path="Tools/apiGenerator/apiGenerator.csproj" />
+    <Project Path="Tools/edmGenerator/edmGenerator.csproj" />
+    <Project Path="Tools/SkillDevelo.Common/SkillDevelo.Common.csproj" />
+  </Folder>
+  <Project Path="Yuzu.Common/Yuzu.Common.csproj" />
+  <Project Path="Yuzu.Tests/Yuzu.Tests.csproj" />
+</Solution>

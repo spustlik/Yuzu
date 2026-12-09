@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<minimalLanguageDiagram dslVersion="1.0.0.9" absoluteBounds="0, 0, 11, 8.5" name="model" fontFamily="Segoe UI">
+  <dataModelMoniker name="/" />
+  <nestedChildShapes>
+    <businessEntityShape Id="f225764a-894f-4dc5-a1f8-7348d729bb22" absoluteBounds="0.5, 3.375, 2, 1.1187792968749992" fillColor="LightBlue">
+      <businessEntityMoniker name="//TestParent" />
+      <relativeChildShapes />
+      <nestedChildShapes>
+        <elementListCompartment Id="cfc4b854-e869-429d-91b2-ea7eabdfaf19" absoluteBounds="0.51500000000000057, 3.885, 1.9700000000000002, 0.2493896484375" name="Members" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="96df7d9d-596b-42a8-9dbc-1186ec308cd7" absoluteBounds="0.51500000000000057, 4.1443896484375, 1.9700000000000002, 0.2493896484375" name="References" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </businessEntityShape>
+    <businessEntityShape Id="9594b686-e70a-41d6-86ce-5391f421d83e" absoluteBounds="0.625, 0.75, 2, 1.1187792968749992" fillColor="LightBlue">
+      <businessEntityMoniker name="//TestChild" />
+      <relativeChildShapes />
+      <nestedChildShapes>
+        <elementListCompartment Id="0b6c5df2-d120-41b9-9af5-f0fd7e6517f2" absoluteBounds="0.64000000000000057, 1.2599999999999998, 1.9700000000000002, 0.2493896484375" name="Members" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="844685d4-948f-40ba-81a6-42b0179d0b38" absoluteBounds="0.64000000000000057, 1.5193896484374996, 1.9700000000000002, 0.2493896484375" name="References" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </businessEntityShape>
+    <associationConnector edgePoints="[(1.5625 : 3.375); (1.5625 : 1.868779296875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <associationMoniker Id="09d4e650-9660-4836-b04e-bd1fe9aac134" />
+      <relativeChildShapes />
+      <nodes>
+        <businessEntityShapeMoniker Id="f225764a-894f-4dc5-a1f8-7348d729bb22" />
+        <businessEntityShapeMoniker Id="9594b686-e70a-41d6-86ce-5391f421d83e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.09375 : 3.375); (2.09375 : 1.868779296875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <associationMoniker Id="df6e8457-7971-4ac2-8e4e-1e649ab38c39" />
+      <relativeChildShapes />
+      <nodes>
+        <businessEntityShapeMoniker Id="f225764a-894f-4dc5-a1f8-7348d729bb22" />
+        <businessEntityShapeMoniker Id="9594b686-e70a-41d6-86ce-5391f421d83e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.03125 : 3.375); (1.03125 : 1.868779296875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <associationMoniker Id="45c254d9-3ddf-4609-9232-bf8f5f42b29f" />
+      <relativeChildShapes />
+      <nodes>
+        <businessEntityShapeMoniker Id="f225764a-894f-4dc5-a1f8-7348d729bb22" />
+        <businessEntityShapeMoniker Id="9594b686-e70a-41d6-86ce-5391f421d83e" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</minimalLanguageDiagram>

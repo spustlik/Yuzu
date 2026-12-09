@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "edmGenerator": {
+      "commandName": "Project",
+      "commandLineArgs": "$(SolutionDir)\\SkillAsistent.Data\\model.edm"
+    }
+  }
+}

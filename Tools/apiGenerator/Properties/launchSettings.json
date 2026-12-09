@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "apiGenerator": {
+      "commandName": "Project",
+      "commandLineArgs": "$(SolutionDir)\\SkillAsistent.Web\\src\\backend"
+    }
+  }
+}

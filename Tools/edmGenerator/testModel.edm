@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataModel xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.9" name="" defaultNamespace="Test" xmlns="http://schemas.microsoft.com/dsltools/EntityDataModel">
+  <elements>
+    <businessEntity Id="7cb46a7d-049f-44a3-ac7b-9c958f5ef4ee" name="TestParent">
+      <target>
+        <association Id="09d4e650-9660-4836-b04e-bd1fe9aac134" name="First" deleteRelated="false" defaultLayoutReadOnly="false">
+          <businessEntityMoniker name="//TestChild" />
+        </association>
+        <association Id="df6e8457-7971-4ac2-8e4e-1e649ab38c39" allowNull="false" deleteRelated="false" defaultLayoutReadOnly="false">
+          <businessEntityMoniker name="//TestChild" />
+        </association>
+        <association Id="45c254d9-3ddf-4609-9232-bf8f5f42b29f" allowNull="false" isRelation="true" deleteRelated="false" defaultLayoutReadOnly="false">
+          <businessEntityMoniker name="//TestChild" />
+        </association>
+      </target>
+    </businessEntity>
+    <businessEntity Id="50680fbf-fa80-44a9-ae27-4488bc9ca4c1" name="TestChild" />
+  </elements>
+</dataModel>
