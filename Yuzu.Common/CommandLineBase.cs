@@ -24,8 +24,24 @@
                 var parts = cmd.Split(SWITCH_SEPARATOR, 2);
                 Switches.Add(parts[0].ToLowerInvariant(), parts.Skip(1).FirstOrDefault());
             }
-            Help = Switches.ContainsKey("help") || Switches.ContainsKey("?");
+            Help = IsSwitch("help", remove: true) || IsSwitch("?", remove: true);
+            foreach (var pair in Switches)
+            {
+                ParseSwitch(pair.Key, pair.Value);
+            }
         }
 
+        public bool IsSwitch(string switchName, bool remove = false)
+        {
+            if (!Switches.ContainsKey(switchName))
+                return false;
+            if (remove)
+                Switches.Remove(switchName);
+            return true;
+        }
+
+        protected virtual void ParseSwitch(string nameLower, string value)
+        {
+        }
     }
 }

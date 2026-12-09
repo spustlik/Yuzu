@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+		   targetNamespace="uri:skilldevelo.com/studio/actions"
+		   xmlns="uri:skilldevelo.com/studio/actions"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+	<!-- Root element -->
+	<xs:element name="actions">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="group" maxOccurs="unbounded" type="group"/>
+				<xs:element name="action" maxOccurs="unbounded" type="action"/>
+			</xs:sequence>
+			<xs:attribute name="class" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="group">		
+		<xs:attribute name="id" type="xs:ID" use="required"/>
+		<xs:attribute name="caption" type="i18nString" use="optional"/>
+		<xs:attribute name="ico" type="iconString" use="required"/>
+		<xs:attribute name="description" type="i18nString" use="optional"/>
+		<xs:attribute name="defaultHidden" type="xs:boolean" use="optional"/>
+	</xs:complexType>
+
+	<xs:complexType name="action">
+		<xs:attribute name="id" type="guidString" use="required"/>
+		<xs:attribute name="name" type="xs:string" use="optional"/>
+		<xs:attribute name="parentName" type="xs:string" use="optional"/>
+		<xs:attribute name="caption" type="i18nString" use="required"/>
+		<xs:attribute name="ico" type="iconString" use="required"/>
+		<xs:attribute name="description" type="i18nString" use="optional"/>
+		<xs:attribute name="shortCut" type="xs:string" use="optional"/>
+		<xs:attribute name="groups" type="xs:string" use="optional"/>
+		<xs:attribute name="defaultHidden" type="xs:boolean" use="optional"/>
+	</xs:complexType>
+
+
+	<xs:simpleType name="guidString">
+		<xs:restriction base="xs:string">
+			<!-- uppercased GUID with slashes -->
+			<xs:pattern value="[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="iconString">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="(mdi )?mdi-.+"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="i18nString" >
+		<xs:restriction base="xs:string">
+			<xs:pattern value=".+\|.+"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>
