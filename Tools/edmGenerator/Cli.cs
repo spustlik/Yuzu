@@ -22,8 +22,10 @@ namespace EdmEFGenerator
             var gen = new EFGenerator(edm);
             if (cmd.Database != null)
                 gen.DbClassName = cmd.Database;
-            gen.Strategy.UseVirtualProps = true;
             gen.BaseClass = "Entity";
+            if (cmd.BaseClass != null)
+                gen.BaseClass = cmd.BaseClass;
+            gen.Strategy.UseVirtualProps = true;
             {
                 var o = new OutputFormatter();
                 gen.GenerateDbContext(o);
@@ -59,6 +61,7 @@ source - source edm file
 options:
 /target:path - path of target files (or source folder will be used)
 /database:className - name of files and class of database
+/baseclass:className - base class of all objects/entities
 /verbose - verbose output
 ".Trim());
         }

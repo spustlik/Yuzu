@@ -15,6 +15,7 @@ namespace Yuzu.Common
             }
             try
             {
+                Execute();
             }
             catch (ApplicationException ax)
             {

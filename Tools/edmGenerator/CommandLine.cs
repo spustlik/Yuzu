@@ -25,6 +25,9 @@ namespace edmGenerator
                 case "database":
                     Database = value;
                     break;
+                case "baseclass":
+                    BaseClass = value;
+                    break;
                 case "verbose":
                     Verbose = true;
                     break;
@@ -38,5 +41,6 @@ namespace edmGenerator
         public string TargetPath { get; private set; }
         public string Database { get; private set; }
         public bool Verbose { get; private set; }
+        public string BaseClass { get; private set; }
     }
 }
