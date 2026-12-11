@@ -42,5 +42,31 @@
         <businessEntityShapeMoniker Id="9594b686-e70a-41d6-86ce-5391f421d83e" />
       </nodes>
     </associationConnector>
+    <businessEntityShape Id="3745f3d3-faaa-4284-ab8e-4671c54c410c" absoluteBounds="3.375, 0.5, 2, 3.8109993489583323" fillColor="LightBlue">
+      <businessEntityMoniker name="//Test" />
+      <relativeChildShapes />
+      <nestedChildShapes>
+        <elementListCompartment Id="73976dd0-c4e5-4793-b6f1-8ff199e922dd" absoluteBounds="3.3899999999999997, 1.0099999999999998, 1.9700000000000002, 2.941609700520833" name="Members" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="ae33a52a-04e1-4ffc-8b22-bc9887744b59" absoluteBounds="3.3899999999999997, 3.9616097005208326, 1.9700000000000002, 0.2493896484375" name="References" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </businessEntityShape>
+    <enumEntityShape Id="fa92069e-6a0f-4c55-8f8f-30deb8a733cc" absoluteBounds="8.25, 1.125, 1.5, 1.1439925130208333" fillColor="DarkOrange">
+      <enumEntityMoniker name="//TestEnumStr" />
+      <nestedChildShapes>
+        <elementListCompartment Id="fc8af863-636b-4696-9736-0132979bbd21" absoluteBounds="8.265, 1.5350000000000001, 1.4700000000000002, 0.63399251302083326" name="Literals" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </enumEntityShape>
+    <enumEntityShape Id="7e787933-3372-48b6-a993-be8d52f6ddf1" absoluteBounds="8.25, 2.5, 1.5, 1.1439925130208328" fillColor="DarkOrange">
+      <enumEntityMoniker name="//TestEnumInt" />
+      <nestedChildShapes>
+        <elementListCompartment Id="93c02dcc-99d1-484f-9638-715186aa91f7" absoluteBounds="8.265, 2.91, 1.4700000000000002, 0.63399251302083326" name="Literals" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </enumEntityShape>
+    <enumEntityShape Id="0b0496fc-d3a3-405e-a1ac-8299e368e076" absoluteBounds="8.25, 3.875, 1.5, 1.1439925130208328" fillColor="DarkOrange">
+      <enumEntityMoniker name="//TestEnum" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f18ffe07-0831-45fd-9293-3f4d1c7efcaf" absoluteBounds="8.265, 4.285, 1.4700000000000002, 0.63399251302083326" name="Literals" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </enumEntityShape>
   </nestedChildShapes>
 </minimalLanguageDiagram>

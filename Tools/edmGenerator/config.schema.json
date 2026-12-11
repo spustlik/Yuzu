@@ -1,0 +1,72 @@
+{
+  "type": [
+    "object",
+    "null"
+  ],
+  "properties": {
+    "Model": {
+      "description": "Array of models to generate",
+      "type": "array",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "FileName": {
+            "description": "File name of model",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "DefaultNamespace": {
+      "description": "replace namespaces set in EDM",
+      "type": "string"
+    },
+    "DiscriminatorName": {
+      "description": "name of property used as discriminator for entities",
+      "type": "string"
+    },
+    "BaseClass": {
+      "description": "base class of all objects/entities",
+      "type": "string"
+    },
+    "DbClassName": {
+      "description": "Name of files and class of database context",
+      "type": "string"
+    },
+    "DisableNullableTypes": {
+      "description": "Nullable properties will not be generated with \u0027?\u0027 and [Required] attribute will be used",
+      "type": "boolean"
+    },
+    "DisableVirtualProps": {
+      "description": "Foreign key entities will not be virtual (lazy load)",
+      "type": "boolean"
+    },
+    "EnableRefFK": {
+      "description": "Referenced entities should begin with Ref prefix",
+      "type": "boolean"
+    },
+    "EnableFKProps": {
+      "description": "Enables generation of foreign key properties",
+      "type": "boolean"
+    },
+    "DisablePlurals": {
+      "description": "Disables context set names as plurals",
+      "type": "boolean"
+    },
+    "EnableGuid": {
+      "description": "Generate [Guid(...)] attribute for each entity, usable for Discriminator",
+      "type": "boolean"
+    },
+    "EnableUnicode": {
+      "description": "Generate string properties as NVARCHAR. Be sure to enable Unicode for all entities in code.",
+      "type": "boolean"
+    },
+    "EnableDescription": {
+      "description": "Generate [Description] attribute from captions",
+      "type": "boolean"
+    }
+  }
+}

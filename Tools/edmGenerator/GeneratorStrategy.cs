@@ -4,16 +4,8 @@ namespace edmGenerator
 {
     public class GeneratorStrategy
     {
-        public bool DisableNullableTypes { get; set; } = false;
-        public bool UseVirtualProps { get; set; } = false;
-        public bool UseRefFK { get; set; } = false;
-        public bool GenerateFKProps { get; set; } = true;
-        public string DefaultNamespace { get; set; }
-        public bool EnablePlurals { get; set; } = true;
-        public GeneratorStrategy(string defaultNamespace)
-        {
-            DefaultNamespace = defaultNamespace;
-        }
+        public StrategyOptions Options { get; set; } = new StrategyOptions();
+        
         public string GetEntityClassName(BusinessEntity entity)
         {
             return GetNsName(entity.NameSpace, entity.Name);
@@ -24,7 +16,7 @@ namespace edmGenerator
         }
         public string GetPluralName(string name)
         {
-            if (!EnablePlurals)
+            if (Options.DisablePlurals)
                 return name;
             if (name.EndsWith("y"))
                 return name.Substring(0, name.Length - 1) + "ies";
@@ -38,27 +30,27 @@ namespace edmGenerator
 
         public string GetNsName(string ns, string name)
         {
-            if (string.IsNullOrEmpty(ns) || ns == DefaultNamespace)
+            if (string.IsNullOrEmpty(ns) || ns == Options.DefaultNamespace)
                 return name;
-            if (ns.StartsWith(DefaultNamespace + "."))
-                return $"{ns.Substring(DefaultNamespace!.Length + 1)}.{name}";
+            if (ns.StartsWith(Options.DefaultNamespace + "."))
+                return $"{ns.Substring(Options.DefaultNamespace!.Length + 1)}.{name}";
             return $"{ns}.{name}";
         }
         public string GetNullableType(bool allowNull, string type)
         {
-            if (!allowNull || DisableNullableTypes) return type;
+            if (!allowNull || Options.DisableNullableTypes) return type;
             return type + "?";
         }
 
         public string GetShortName(string fullName)
         {
-            if (fullName.StartsWith(DefaultNamespace + "."))
-                fullName = fullName.Substring(DefaultNamespace.Length + 1);
+            if (fullName.StartsWith(Options.DefaultNamespace + "."))
+                fullName = fullName.Substring(Options.DefaultNamespace.Length + 1);
             return fullName;
         }
         public string GetVirtual()
         {
-            return UseVirtualProps ? "virtual " : "";
+            return Options.DisableVirtualProps ? "" : "virtual ";
         }
         public string GetCollectionType(string type, bool intf = true)
         {
@@ -74,7 +66,7 @@ namespace edmGenerator
 
         public string GetRefName(string name)
         {
-            if (!UseRefFK && name.EndsWith("Ref"))
+            if (!Options.EnableRefFK && name.EndsWith("Ref"))
                 name = name.Substring(0, name.Length - 3);
             return name;
         }
@@ -88,5 +80,38 @@ namespace edmGenerator
         {
             return "int";
         }
+
+        public string GetMemberType(DataMember dm)
+        {
+            string real;
+            switch (dm.DataType)
+            {
+                case DataTypesEnum.Binary:
+                    real = "byte[]";
+                    break;
+                case DataTypesEnum.Key:
+                    real = "Guid";
+                    break;
+                default:
+                    real = dm.GetRealDataType(fullName: false);
+                    break;
+            }
+            return GetNullableType(dm.AllowNull, real);
+        }
+
+        public string GetSqlType(string sqlType)
+        {
+            if (Options.EnableUnicode)
+                return "N" + sqlType; // VARCHAR(MAX)=>NVARCHAR(MAX)
+            return sqlType;
+        }
+
+        public string GetDescriptionFromCaption(string caption)
+        {
+            if (!Options.EnableDescription) return null!;
+            return $"[Description(\"{caption}\")]";
+        }
     }
+
+
 }

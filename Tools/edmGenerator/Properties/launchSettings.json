@@ -1,7 +1,8 @@
 {
   "profiles": {
     "edmGenerator": {
-      "commandName": "Project"
+      "commandName": "Project",
+      "commandLineArgs": "D:\\GitHub\\Temp357S\\ThermoPro.Db\\model.edm"
     }
   }
 }

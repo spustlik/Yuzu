@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
-using Yuzu.Common;
+﻿using Yuzu.Common;
 
 namespace edmGenerator
 {
@@ -15,32 +11,46 @@ namespace edmGenerator
             if (String.IsNullOrEmpty(TargetPath))
                 TargetPath = Path.GetDirectoryName(Source);
         }
-        protected override void ParseSwitch(string nameLower, string value)
+        protected override void ParseSwitch(string nameLower, string? value, ref bool remove)
         {
             switch (nameLower)
             {
+                case "verbose":
+                    Verbose = GetBoolOrTrue(value);
+                    break;
                 case "target":
                     TargetPath = value;
                     break;
-                case "database":
-                    Database = value;
-                    break;
-                case "baseclass":
-                    BaseClass = value;
-                    break;
-                case "verbose":
-                    Verbose = true;
+                case "schema":
+                    GenerateJsonSchema = value;
                     break;
                 default:
-                    throw new ApplicationException($"Unknwon switch {nameLower}");
+                    base.ParseSwitch(nameLower, value, ref remove);
+                    break;
 
             }
         }
 
         public string Source { get; }
         public string TargetPath { get; private set; }
-        public string Database { get; private set; }
         public bool Verbose { get; private set; }
-        public string BaseClass { get; private set; }
+        public string GenerateJsonSchema { get; set; }
+
+        public StrategyOptions Options { get; } = new StrategyOptions();
+        public override void ShowHelp(string exe)
+        {
+            var help = CommandLineBase.GetHelpFromClass<StrategyOptions>();
+            Console.WriteLine(@$"
+{exe} source [...options]
+source - source edm file or config json file
+options:
+/target:<path> - path of target files (or source folder will be used)
+/verbose - verbose output
+{help}
+".Trim());
+        }
+
     }
 }
+
+

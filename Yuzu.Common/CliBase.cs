@@ -34,9 +34,8 @@ namespace Yuzu.Common
         protected void ShowHelp()
         {
             var exe = Path.GetFileName((Assembly.GetEntryAssembly() ?? Assembly.GetExecutingAssembly()).Location);
-            DoShowHelp(exe);
+            cmd.ShowHelp(exe);
         }
-        protected abstract void DoShowHelp(string exe);
         protected abstract Task Execute();
     }
 

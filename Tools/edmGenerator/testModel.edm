@@ -15,5 +15,43 @@
       </target>
     </businessEntity>
     <businessEntity Id="50680fbf-fa80-44a9-ae27-4488bc9ca4c1" name="TestChild" />
+    <businessEntity Id="48ffbce3-67a0-4c04-b63f-58be63c45235" name="Test" isTableAbstract="true">
+      <members>
+        <dataMember name="DataMember01" allowNull="true" defaultLayoutReadOnly="false" dataType="Binary" />
+        <dataMember name="DataMember02" allowNull="true" defaultLayoutReadOnly="false" dataType="Boolean" />
+        <dataMember name="DataMember03" allowNull="true" defaultLayoutReadOnly="false" dataType="Date" />
+        <dataMember name="DataMember04" allowNull="true" defaultLayoutReadOnly="false" dataType="Decimal" />
+        <dataMember name="DataMember05" allowNull="true" defaultLayoutReadOnly="false" dataType="Decimal" />
+        <dataMember name="DataMember06" allowNull="true" defaultLayoutReadOnly="false" dataType="Integer" />
+        <dataMember name="DataMember07" allowNull="true" defaultLayoutReadOnly="false" dataType="String" />
+        <dataMember name="DataMember11" allowNull="false" defaultLayoutReadOnly="false" dataType="Binary" />
+        <dataMember name="DataMember12" allowNull="false" defaultLayoutReadOnly="false" dataType="Boolean" />
+        <dataMember name="DataMember13" allowNull="false" defaultLayoutReadOnly="false" dataType="Date" />
+        <dataMember name="DataMember14" allowNull="false" defaultLayoutReadOnly="false" dataType="Decimal" />
+        <dataMember name="DataMember15" allowNull="false" defaultLayoutReadOnly="false" dataType="Decimal" />
+        <dataMember name="DataMember16" allowNull="false" defaultLayoutReadOnly="false" dataType="Integer" />
+        <dataMember name="DataMember17" allowNull="false" defaultLayoutReadOnly="false" dataType="String" />
+      </members>
+    </businessEntity>
   </elements>
+  <enumEntities>
+    <enumEntity name="TestEnumStr">
+      <enumValues>
+        <enumValue name="EnumValue1" dataValue="V1" order="0" />
+        <enumValue name="EnumValue2" dataValue="V2" order="0" />
+      </enumValues>
+    </enumEntity>
+    <enumEntity name="TestEnumInt">
+      <enumValues>
+        <enumValue name="EnumValue1" dataValue="1" order="0" />
+        <enumValue name="EnumValue2" dataValue="22" order="0" />
+      </enumValues>
+    </enumEntity>
+    <enumEntity name="TestEnum">
+      <enumValues>
+        <enumValue name="EnumValue1" order="0" />
+        <enumValue name="EnumValue2" order="0" />
+      </enumValues>
+    </enumEntity>
+  </enumEntities>
 </dataModel>

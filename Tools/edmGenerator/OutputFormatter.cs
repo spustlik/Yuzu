@@ -22,6 +22,7 @@
 
         public void AppendLine(string v)
         {
+            if (v == null) return;
             v = new string(' ', _indent * INDENT_SIZE) + v;
             _lines.Add(v.TrimEnd());
         }
